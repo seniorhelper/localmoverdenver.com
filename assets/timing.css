@@ -1,0 +1,75 @@
+/* Blockhop moving calendar: a field-guide panel with a drawn-in climate chart and signal tickets. */
+.bh-cal{padding:34px 0 12px;scroll-margin-top:72px}
+.bh-top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:end;margin-bottom:14px}
+.bh-over{display:inline-flex;align-items:center;gap:8px;font:700 .8rem/1 var(--font);letter-spacing:.08em;text-transform:uppercase;color:var(--pd);margin:0}
+.bh-over::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--a);box-shadow:0 0 0 4px color-mix(in srgb,var(--a) 30%,transparent)}
+.bh-top h2{margin:.3em 0 .25em}
+.bh-sub{color:var(--mute);margin:0}
+.bh-picker{background:var(--p);color:var(--on-p);border-radius:14px;padding:16px;display:grid;gap:8px}
+.bh-picker label{font-weight:700}
+.bh-picker input{font:inherit;font-size:16px;min-height:48px;padding:8px 12px;border:0;border-radius:8px;color:var(--ink);background:#fff;width:100%}
+.bh-shift{font:700 .95rem/1.2 var(--font);min-height:46px;border-radius:8px;border:2px solid #fff;background:transparent;color:#fff;cursor:pointer;padding:8px 12px}
+.bh-shift:hover,.bh-shift:focus-visible{background:#fff;color:var(--pd)}
+.bh-picker input:focus-visible,.bh-shift:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.bh-verdict{font:700 1.1rem/1.4 var(--hfont);margin:6px 0 12px;padding:12px 16px;border-radius:10px;background:var(--soft);border-left:6px solid var(--p)}
+.bh-verdict.busy{border-left-color:#c2410c;background:#fff3ea}
+.bh-verdict.watch{border-left-color:#b7791f;background:#fff9e8}
+.bh-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:22px}
+.bh-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 14px 12px;border-top:5px solid var(--p);animation:bh-pop .35s ease-out both}
+.bh-card:nth-child(2){animation-delay:60ms}.bh-card:nth-child(3){animation-delay:120ms}.bh-card:nth-child(4){animation-delay:180ms}
+@keyframes bh-pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.bh-card.busy{border-top-color:#c2410c}.bh-card.watch{border-top-color:#b7791f}
+.bh-st{display:inline-block;font:700 .72rem/1 var(--font);letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border-radius:4px;background:var(--soft);color:var(--pd)}
+.bh-card.busy .bh-st{background:#fde4d4;color:#8a2c07}.bh-card.watch .bh-st{background:#fbefc9;color:#6b4708}
+.bh-card h4{margin:8px 0 4px;font-size:1rem}
+.bh-card p{margin:0;font-size:.9rem;color:var(--ink)}
+.bh-chartwrap{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:16px;align-items:start}
+.bh-fig{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.bh-fig figcaption{font-size:.88rem;color:var(--mute);margin-bottom:6px}
+.bh-svg{display:block;width:100%;height:auto}
+.bh-grid{stroke:#e3eee9;stroke-width:1}
+.bh-ax{font:12px var(--font);fill:#4a5c56}
+.bh-ax.t{fill:#9a4a12}
+.bh-m{font:600 12px var(--font);fill:#13211d}
+.bh-hit{fill:transparent;cursor:pointer}
+.bh-col:hover .bh-hit{fill:#f2faf6}
+.bh-col.on .bh-hit{fill:#e2f4ec}
+.bh-col.on .bh-m{fill:var(--pd);font-weight:800}
+.bh-snow{fill:#7cc4e8;transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);transition:transform .6s cubic-bezier(.2,.8,.2,1) var(--d,0ms)}
+.bh-cal.drawn .bh-snow{transform:scaleY(1)}
+.bh-rain{fill:#2f7fb0;opacity:.75}
+.bh-temp{fill:none;stroke:var(--a);stroke-width:3;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 1.4s ease .3s}
+.bh-cal.drawn .bh-temp{stroke-dashoffset:0}
+.bh-tdot{fill:#fff;stroke:#c2410c;stroke-width:2;opacity:0;transition:opacity .4s ease 1.4s}
+.bh-cal.drawn .bh-tdot{opacity:1}
+.bh-dem{font:800 12px var(--font)}
+.bh-dem.hi{fill:#c2410c}.bh-dem.lo{fill:var(--pd)}
+.bh-peak{fill:#fff1e6;stroke:#f7c8a5}
+.bh-peak-t{font:700 11px var(--font);fill:#8a2c07;letter-spacing:.04em}
+.bh-key{display:flex;flex-wrap:wrap;gap:6px 16px;list-style:none;padding:0;margin:8px 0 0;font-size:.8rem;color:var(--mute)}
+.bh-key li::before{content:"";display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;border-radius:3px}
+.bh-key .k-s::before{background:#7cc4e8}.bh-key .k-t::before{background:var(--a);height:4px;vertical-align:3px}.bh-key .k-r::before{background:#2f7fb0;border-radius:50%}.bh-key .k-p::before{background:#fff1e6;border:1px solid #f7c8a5}
+.bh-detail{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px}
+.bh-detail label{display:block;font-weight:700;font-size:.85rem;margin-bottom:4px}
+.bh-detail select{width:100%;font:inherit;font-size:16px;min-height:46px;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+.bh-dm{font:800 1.4rem/1.2 var(--hfont);margin:12px 0 6px;color:var(--pd)}
+.bh-detail dl{margin:0 0 8px}
+.bh-detail dl div{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0;font-size:.92rem}
+.bh-detail dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+.bh-dn{font-size:.9rem;margin:0}
+.bh-src{font-size:.8rem;color:var(--mute);margin:12px 0}
+.bh-cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.bh-cta span{font-size:.85rem;color:var(--mute)}
+.bh-prefilled{background:var(--soft);border-left:4px solid var(--a);padding:8px 10px;font-size:.88rem;font-weight:600}
+@media (max-width:980px){.bh-top{grid-template-columns:1fr}.bh-cards{grid-template-columns:1fr 1fr}.bh-chartwrap{grid-template-columns:1fr}}
+@media (max-width:640px){.bh-cards{grid-template-columns:1fr}.bh-cta .btn{width:100%}.bh-fig{padding:10px;overflow-x:auto;-webkit-overflow-scrolling:touch}.bh-svg{width:680px;max-width:none}.bh-fig figcaption,.bh-key{max-width:calc(100vw - 64px);position:sticky;left:0}}
+@media (prefers-reduced-motion:reduce){.bh-snow,.bh-temp,.bh-tdot{transition:none}.bh-card{animation:none}}
+/* Phones and tablets: hero copy, then the tool, then the quote form */
+@media (max-width:980px){
+ body #main{display:flex;flex-direction:column}
+ body #main>*{order:5}
+ body #main>.hero,body #main>.hero>.in{display:contents}
+ body #main .hero-copy{order:1;background:var(--hero-bg,var(--soft));border-bottom:1px solid var(--line);padding:16px 20px 22px}
+ body #main>#move-calendar{order:2}
+ body #main .hero .quote-card{order:3;width:calc(100% - 40px);margin:18px auto 6px}
+}
