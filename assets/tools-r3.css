@@ -1,0 +1,94 @@
+/* Blockhop planning tools: booking countdown and damage log. */
+.r3-tool{padding:34px 0 26px;scroll-margin-top:72px;border-bottom:1px solid var(--line)}
+.r3-tool h2{margin:0 0 .25em}
+.r3-sub{color:var(--mute);margin:0 0 16px;max-width:70ch}
+.r3-jump{margin:10px 0 0;font-weight:700}
+.r3-jump a{color:var(--pd)}
+.r3-form,.r3-meta{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:18px}
+.r3-meta{padding:12px 18px;margin:0 0 14px}
+.r3-meta summary{cursor:pointer;font-weight:700;min-height:28px}
+.r3-meta .r3-grid{margin-top:12px}
+.r3-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.r3-tool label{display:block;font-weight:700;font-size:.92rem;margin:0 0 5px}
+.r3-tool input:not([type=checkbox]),.r3-tool select{width:100%;font:inherit;font-size:16px;min-height:48px;padding:8px 12px;border:1.5px solid #7d958b;border-radius:8px;background:#fff;color:var(--ink)}
+.r3-tool input:focus-visible,.r3-tool select:focus-visible,.r3-tool summary:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.r3-tool [aria-invalid=true]{border-color:#b42318}
+.r3-btns{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0}
+.r3-msg{margin:10px 0 0;font-weight:700;color:#9b1c10;min-height:1.4em}
+#dl-msg{color:var(--pd)}
+#dl-msg.bad{color:#9b1c10}
+.r3-note{font-size:.88rem;color:var(--mute);margin:12px 0 0;max-width:80ch}
+.r3-prefilled{background:var(--soft);border-left:4px solid var(--a);padding:8px 10px;font-size:.88rem;font-weight:600}
+
+/* countdown result */
+.r3-out{margin-top:22px;scroll-margin-top:84px}
+.r3-out:focus{outline:none}
+.r3-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;background:var(--p);color:var(--on-p);border-radius:14px;padding:16px 20px}
+.r3-head b{font:800 2.5rem/1 var(--hfont);font-variant-numeric:tabular-nums}
+.r3-head span{font-weight:700;font-size:1.05rem}
+.r3-signals{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.r3-signals li{background:#fff3ea;border-left:5px solid #c2410c;border-radius:0 8px 8px 0;padding:10px 14px;margin:0}
+.r3-signals li.calm{background:var(--soft);border-left-color:var(--p)}
+.r3-plan{list-style:none;margin:20px 0 0;padding:0;position:relative}
+.r3-plan li{position:relative;margin:0;padding:0 0 20px 34px;animation:r3-in .35s ease-out both}
+.r3-plan li::before{content:"";position:absolute;left:5px;top:6px;width:14px;height:14px;border-radius:50%;background:#fff;border:4px solid var(--p)}
+.r3-plan li::after{content:"";position:absolute;left:15px;top:28px;bottom:0;width:2px;background:var(--line)}
+.r3-plan li:last-child::after{display:none}
+.r3-plan li.now::before{border-color:#c2410c}
+.r3-plan li.day::before{background:var(--a);border-color:var(--ink)}
+@keyframes r3-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.r3-when{display:block;font-weight:800;color:var(--pd)}
+.r3-plan li.now .r3-when{color:#9a330a}
+.r3-plan h3{margin:2px 0 4px;font-size:1.1rem}
+.r3-plan p{margin:0;max-width:72ch}
+.r3-tag{display:inline-block;margin:6px 0 0;padding:4px 8px;border-radius:4px;font:700 .75rem/1 var(--font);background:var(--soft);color:var(--pd);border:1px solid var(--line)}
+.r3-tag.src{background:var(--pd);color:#fff;border-color:var(--pd)}
+
+/* damage log */
+.r3-count{font-weight:700;margin:0 0 12px;padding:10px 14px;background:var(--soft);border-left:5px solid var(--p);border-radius:0 8px 8px 0}
+.r3-count.open{background:#fff3ea;border-left-color:#c2410c}
+.r3-rows{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.r3-row{margin:0;background:#fff;border:1px solid var(--line);border-left:5px solid var(--p);border-radius:10px;padding:14px}
+.r3-row.bad{border-left-color:#c2410c}
+.r3-rowtop{display:grid;grid-template-columns:minmax(130px,200px) minmax(0,1fr) auto;gap:10px;align-items:end}
+.r3-halves{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
+.r3-halves fieldset{border:1px solid var(--line);border-radius:8px;padding:10px 12px 12px;margin:0;min-width:0}
+.r3-halves legend{font-weight:800;color:var(--pd);padding:0 6px}
+.r3-halves .r3-gap{margin-top:10px}
+.r3-tool .r3-tick{display:flex;align-items:center;gap:10px;min-height:44px;margin:8px 0 0;font-weight:600}
+.r3-tick input{width:24px;height:24px;flex:none;accent-color:var(--p)}
+.r3-del{font:700 .92rem/1 var(--font);min-height:48px;padding:0 14px;border:1.5px solid #7d958b;border-radius:8px;background:#fff;color:var(--ink);cursor:pointer}
+.r3-del:hover,.r3-del:focus-visible{border-color:#b42318;color:#9b1c10}
+.r3-sheet{display:none}
+@media (max-width:640px){
+ .r3-rowtop{grid-template-columns:1fr auto}
+ .r3-rowtop .r3-item{grid-column:1/-1;grid-row:2}
+ .r3-halves{grid-template-columns:1fr}
+ .r3-btns .btn{width:100%}
+ .r3-form{padding:14px}
+}
+/* phones and tablets: hero copy, then the tool, then the quote form */
+@media (max-width:980px){
+ body #main{display:flex;flex-direction:column}
+ body #main>*{order:5}
+ body #main>.hero,body #main>.hero>.in{display:contents}
+ body #main .hero-copy{order:1;background:var(--hero-bg,var(--soft));border-bottom:1px solid var(--line);padding:16px 20px 22px}
+ body #main>.r3-tool{order:2}
+ body #main .hero .quote-card{order:3;width:calc(100% - 40px);margin:18px auto 6px}
+}
+@media (prefers-reduced-motion:reduce){.r3-plan li{animation:none}}
+@media print{
+ .r3-printing .bar,.r3-printing .foot,.r3-printing .hero,.r3-printing .hero-copy,.r3-printing .quote-card,.r3-printing .body,.r3-printing .band,.r3-printing .skip{display:none!important}
+ .r3-printing .r3-form,.r3-printing .r3-btns,.r3-printing .r3-msg,.r3-printing .r3-sub,.r3-printing .r3-meta,.r3-printing .r3-count,.r3-printing .r3-rows,.r3-printing #damage-log .r3-note,.r3-printing #damage-log>.in>h2{display:none!important}
+ .r3-printing .r3-tool{padding:0;border:0}
+ .r3-plan li{animation:none;break-inside:avoid;padding-bottom:12px}
+ .r3-head{background:none;color:#000;border:2px solid #000}
+ .r3-tag.src{background:none;color:#000;border-color:#000}
+ .r3-printing .r3-sheet{display:block}
+ .r3-sheet h2{font-size:15pt;margin:0 0 6pt}
+ .r3-sheet p{font-size:9.5pt;margin:0 0 6pt}
+ .r3-sheet table{width:100%;border-collapse:collapse;font-size:9pt}
+ .r3-sheet th,.r3-sheet td{border:1px solid #555;padding:4pt 5pt;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+ .r3-sheet thead{display:table-header-group}
+ .r3-sheet tr{break-inside:avoid}
+}
