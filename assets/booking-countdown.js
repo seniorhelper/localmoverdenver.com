@@ -112,7 +112,7 @@
     if (d < now) { return fail("That date has passed. Pick today or a later day."); }
     if (days(now, d) > 730) { return fail("Pick a date within the next two years."); }
     plan = build({ date: d, size: parseInt($("bc-size").value, 10) || 0, bldg: $("bc-bldg").value, park: $("bc-park").value, pack: $("bc-pack").value }, now);
-    draw(plan); out.focus();
+    draw(plan); out.style.setProperty("scroll-margin-top", "100px"); out.focus({ preventScroll: true }); out.scrollIntoView({ block: "start" });
   });
   form.addEventListener("change", function () { if (plan) { hide(); msg.textContent = "Choices changed. Press Build my plan to update the dates."; } });
 
